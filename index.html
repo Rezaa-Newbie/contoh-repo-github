@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reza — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f4f0;
+    --bg2: #eeede8;
+    --fg: #1a1a18;
+    --fg2: #4a4a46;
+    --accent: #1a1a18;
+    --nav-bg: rgba(245,244,240,0.85);
+    --shadow: rgba(0,0,0,0.08);
+    --robot-body: #1a1a18;
+    --robot-head: #2a2a28;
+    --robot-shine: rgba(255,255,255,0.15);
+    --robot-eye: #00e5ff;
+    --transition: 0.4s cubic-bezier(0.4,0,0.2,1);
+  }
+  [data-theme="dark"] {
+    --bg: #111110;
+    --bg2: #1a1a18;
+    --fg: #f0ede6;
+    --fg2: #a0a09a;
+    --accent: #f0ede6;
+    --nav-bg: rgba(17,17,16,0.85);
+    --shadow: rgba(0,0,0,0.4);
+    --robot-body: #2a2a28;
+    --robot-head: #3a3a38;
+    --robot-shine: rgba(255,255,255,0.08);
+    --robot-eye: #00e5ff;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+    transition: background var(--transition), color var(--transition);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    padding: 0 2rem;
+    height: 64px;
+    background: var(--nav-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid color-mix(in srgb, var(--fg) 8%, transparent);
+    transition: background var(--transition), border-color var(--transition);
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex: 1;
+    justify-content: center;
+  }
+
+  .nav-links a {
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    color: var(--fg2);
+    text-decoration: none;
+    padding: 0.4rem 1.2rem;
+    border-radius: 100px;
+    transition: background 0.2s, color 0.2s;
+    position: relative;
+  }
+  .nav-links a:hover, .nav-links a.active {
+    color: var(--fg);
+    background: color-mix(in srgb, var(--fg) 8%, transparent);
+  }
+  .nav-links a.active::after {
+    content: '';
+    position: absolute;
+    bottom: -2px; left: 50%;
+    transform: translateX(-50%);
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: var(--fg);
+  }
+
+  .nav-controls {
+    position: absolute;
+    right: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .theme-btn {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    border: 1px solid color-mix(in srgb, var(--fg) 15%, transparent);
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--fg);
+    transition: background 0.2s, border-color 0.2s, transform 0.3s;
+    font-size: 1rem;
+  }
+  .theme-btn:hover {
+    background: color-mix(in srgb, var(--fg) 8%, transparent);
+    transform: rotate(20deg);
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: 64px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Ambient blur blobs */
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.35;
+    pointer-events: none;
+    transition: opacity var(--transition);
+  }
+  .blob-1 {
+    width: 500px; height: 400px;
+    background: radial-gradient(circle, #c8c4b8 0%, transparent 70%);
+    top: 5%; left: -10%;
+  }
+  .blob-2 {
+    width: 600px; height: 500px;
+    background: radial-gradient(circle, #d4d0c8 0%, transparent 70%);
+    bottom: 10%; right: -15%;
+  }
+  [data-theme="dark"] .blob-1 { background: radial-gradient(circle, #2a2a28 0%, transparent 70%); }
+  [data-theme="dark"] .blob-2 { background: radial-gradient(circle, #222220 0%, transparent 70%); }
+
+  .hero-inner {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 5%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 4rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-text {
+    animation: fadeUp 0.9s cubic-bezier(0.4,0,0.2,1) both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(1.6rem, 3vw, 2.5rem);
+    line-height: 1.45;
+    color: var(--fg);
+    transition: color var(--transition);
+    margin-bottom: 1.75rem;
+  }
+
+  .hero-author {
+    font-size: 0.9rem;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    color: var(--fg2);
+    transition: color var(--transition);
+  }
+  .hero-author span {
+    display: inline-block;
+    width: 24px;
+    height: 1px;
+    background: var(--fg2);
+    margin-right: 0.75rem;
+    vertical-align: middle;
+    transition: background var(--transition);
+  }
+
+  /* CTA buttons */
+  .hero-actions {
+    margin-top: 2.5rem;
+    display: flex;
+    gap: 1rem;
+  }
+  .btn {
+    padding: 0.65rem 1.75rem;
+    border-radius: 100px;
+    font-size: 0.83rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+    text-decoration: none;
+  }
+  .btn-primary {
+    background: var(--fg);
+    color: var(--bg);
+    border: none;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px var(--shadow);
+  }
+  .btn-secondary {
+    background: transparent;
+    color: var(--fg);
+    border: 1px solid color-mix(in srgb, var(--fg) 25%, transparent);
+  }
+  .btn-secondary:hover {
+    background: color-mix(in srgb, var(--fg) 6%, transparent);
+    transform: translateY(-2px);
+  }
+
+  /* ROBOT */
+  .hero-robot {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    animation: fadeUp 0.9s 0.2s cubic-bezier(0.4,0,0.2,1) both;
+    position: relative;
+  }
+
+  .robot-wrapper {
+    position: relative;
+    width: 320px;
+    height: 480px;
+    /* subtle float animation */
+    animation: float 4s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50%      { transform: translateY(-14px); }
+  }
+
+  /* SVG robot */
+  .robot-svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  /* Head group — rotates to follow cursor */
+  #robot-head-group {
+    transform-origin: 160px 115px; /* center of head */
+    transition: transform 0.12s ease-out;
+  }
+
+  /* Eye glow */
+  .eye-glow {
+    filter: drop-shadow(0 0 4px var(--robot-eye));
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 5rem 5%;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--fg2);
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 300;
+    line-height: 1.2;
+    color: var(--fg);
+    margin-bottom: 2.5rem;
+  }
+
+  /* SKILLS GRID */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1.25rem;
+  }
+  .skill-card {
+    background: var(--bg2);
+    border: 1px solid color-mix(in srgb, var(--fg) 8%, transparent);
+    border-radius: 16px;
+    padding: 1.5rem;
+    transition: transform 0.2s, box-shadow 0.2s, background var(--transition);
+  }
+  .skill-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px var(--shadow);
+  }
+  .skill-icon { font-size: 1.5rem; margin-bottom: 0.75rem; }
+  .skill-name { font-size: 0.95rem; font-weight: 500; color: var(--fg); }
+  .skill-level {
+    margin-top: 0.5rem;
+    height: 3px;
+    background: color-mix(in srgb, var(--fg) 10%, transparent);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .skill-bar {
+    height: 100%;
+    background: var(--fg);
+    border-radius: 2px;
+    transition: width 1.2s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  /* PROJECTS */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+  .project-card {
+    background: var(--bg2);
+    border: 1px solid color-mix(in srgb, var(--fg) 8%, transparent);
+    border-radius: 20px;
+    padding: 2rem;
+    transition: transform 0.2s, box-shadow 0.2s, background var(--transition);
+    cursor: pointer;
+  }
+  .project-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 48px var(--shadow);
+  }
+  .project-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.75rem;
+    background: color-mix(in srgb, var(--fg) 10%, transparent);
+    border-radius: 100px;
+    color: var(--fg2);
+    margin-bottom: 1rem;
+  }
+  .project-title { font-size: 1.15rem; font-weight: 500; color: var(--fg); margin-bottom: 0.5rem; }
+  .project-desc  { font-size: 0.88rem; color: var(--fg2); line-height: 1.6; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid color-mix(in srgb, var(--fg) 10%, transparent);
+    padding: 2.5rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.82rem;
+    color: var(--fg2);
+    max-width: 100%;
+    transition: border-color var(--transition), color var(--transition);
+  }
+
+  /* Divider line between sections */
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: color-mix(in srgb, var(--fg) 8%, transparent);
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  @media (max-width: 768px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 3rem; padding-bottom: 3rem; }
+    .hero-robot { order: -1; }
+    .robot-wrapper { width: 220px; height: 330px; }
+    .nav-links a { padding: 0.4rem 0.75rem; font-size: 0.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-links">
+    <a href="#home" class="active">Home</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#achievements">Achievements</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="nav-controls">
+    <button class="theme-btn" id="themeToggle" title="Toggle theme">🌙</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <p class="hero-quote">"Failure never stopped my journey. It sharpened my thinking, strengthened my discipline, and pushed me to become a better version of myself."</p>
+      <p class="hero-author"><span></span>Reza Dimas Putra</p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">View Projects</a>
+        <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+      </div>
+    </div>
+
+    <div class="hero-robot">
+      <div class="robot-wrapper">
+        <svg class="robot-svg" viewBox="0 0 320 480" xmlns="http://www.w3.org/2000/svg" id="robotSvg">
+          <defs>
+            <radialGradient id="bodyGrad" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#4a4a48"/>
+              <stop offset="100%" stop-color="#1a1a18"/>
+            </radialGradient>
+            <radialGradient id="headGrad" cx="30%" cy="25%" r="75%">
+              <stop offset="0%" stop-color="#5a5a58"/>
+              <stop offset="100%" stop-color="#222220"/>
+            </radialGradient>
+            <radialGradient id="chromeGrad" cx="25%" cy="20%" r="80%">
+              <stop offset="0%" stop-color="#888884"/>
+              <stop offset="50%" stop-color="#2a2a28"/>
+              <stop offset="100%" stop-color="#111110"/>
+            </radialGradient>
+            <filter id="glow">
+              <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+              <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="0" dy="12" stdDeviation="18" flood-color="rgba(0,0,0,0.35)"/>
+            </filter>
+          </defs>
+
+          <!-- Shadow on ground -->
+          <ellipse cx="160" cy="468" rx="72" ry="10" fill="rgba(0,0,0,0.18)"/>
+
+          <!-- LEGS -->
+          <!-- Left leg -->
+          <rect x="112" y="370" width="36" height="72" rx="14" fill="url(#bodyGrad)"/>
+          <!-- Left foot -->
+          <ellipse cx="130" cy="442" rx="22" ry="12" fill="#111110"/>
+          <ellipse cx="128" cy="440" rx="14" ry="8" fill="#2a2a28"/>
+
+          <!-- Right leg -->
+          <rect x="172" y="370" width="36" height="72" rx="14" fill="url(#bodyGrad)"/>
+          <!-- Right foot -->
+          <ellipse cx="190" cy="442" rx="22" ry="12" fill="#111110"/>
+          <ellipse cx="188" cy="440" rx="14" ry="8" fill="#2a2a28"/>
+
+          <!-- TORSO -->
+          <rect x="90" y="210" width="140" height="168" rx="22" fill="url(#bodyGrad)" filter="url(#softShadow)"/>
+          <!-- Torso detail — chest panel -->
+          <rect x="110" y="230" width="100" height="60" rx="10" fill="rgba(255,255,255,0.04)"/>
+          <rect x="118" y="240" width="38" height="6" rx="3" fill="rgba(255,255,255,0.12)"/>
+          <rect x="118" y="252" width="26" height="4" rx="2" fill="rgba(255,255,255,0.07)"/>
+          <rect x="118" y="262" width="32" height="4" rx="2" fill="rgba(255,255,255,0.07)"/>
+          <!-- Indicator dots -->
+          <circle cx="182" cy="244" r="5" fill="#00e5ff" filter="url(#glow)" opacity="0.9"/>
+          <circle cx="196" cy="244" r="3.5" fill="#00e5ff" opacity="0.4"/>
+          <!-- Belt area -->
+          <rect x="90" y="360" width="140" height="18" rx="8" fill="#111110"/>
+          <rect x="148" y="364" width="24" height="10" rx="5" fill="#333330"/>
+
+          <!-- LEFT ARM -->
+          <rect x="44" y="218" width="46" height="130" rx="18" fill="url(#bodyGrad)"/>
+          <!-- Left shoulder -->
+          <circle cx="80" cy="228" r="22" fill="url(#bodyGrad)"/>
+          <circle cx="77" cy="225" r="10" fill="rgba(255,255,255,0.06)"/>
+          <!-- Left hand -->
+          <ellipse cx="67" cy="348" rx="18" ry="20" fill="#1a1a18"/>
+          <ellipse cx="60" cy="342" rx="8" ry="10" fill="#2a2a28"/>
+          <ellipse cx="74" cy="342" rx="8" ry="10" fill="#2a2a28"/>
+
+          <!-- RIGHT ARM -->
+          <rect x="230" y="218" width="46" height="130" rx="18" fill="url(#bodyGrad)"/>
+          <!-- Right shoulder -->
+          <circle cx="240" cy="228" r="22" fill="url(#bodyGrad)"/>
+          <circle cx="237" cy="225" r="10" fill="rgba(255,255,255,0.06)"/>
+          <!-- Right hand -->
+          <ellipse cx="253" cy="348" rx="18" ry="20" fill="#1a1a18"/>
+          <ellipse cx="246" cy="342" rx="8" ry="10" fill="#2a2a28"/>
+          <ellipse cx="260" cy="342" rx="8" ry="10" fill="#2a2a28"/>
+
+          <!-- NECK -->
+          <rect x="145" y="190" width="30" height="28" rx="8" fill="#222220"/>
+          <rect x="150" y="194" width="20" height="20" rx="5" fill="#111110"/>
+
+          <!-- HEAD GROUP — rotates to follow cursor -->
+          <g id="robot-head-group">
+            <!-- Head shell -->
+            <ellipse cx="160" cy="108" rx="66" ry="72" fill="url(#chromeGrad)" filter="url(#softShadow)"/>
+            <!-- Head top sheen -->
+            <ellipse cx="148" cy="72" rx="32" ry="18" fill="rgba(255,255,255,0.12)" transform="rotate(-15,148,72)"/>
+            <!-- Face visor -->
+            <rect x="106" y="88" width="108" height="52" rx="12" fill="#0a0a09"/>
+            <rect x="109" y="91" width="102" height="46" rx="10" fill="#050505"/>
+            <!-- Visor sheen -->
+            <rect x="112" y="94" width="50" height="6" rx="3" fill="rgba(255,255,255,0.06)"/>
+
+            <!-- EYES -->
+            <!-- Left eye -->
+            <circle cx="136" cy="114" r="12" fill="#001820" class="eye-glow"/>
+            <circle cx="136" cy="114" r="8" fill="#003040"/>
+            <circle cx="136" cy="114" r="5" fill="#00e5ff" filter="url(#glow)"/>
+            <circle cx="133" cy="111" r="2" fill="rgba(255,255,255,0.7)"/>
+
+            <!-- Right eye -->
+            <circle cx="184" cy="114" r="12" fill="#001820" class="eye-glow"/>
+            <circle cx="184" cy="114" r="8" fill="#003040"/>
+            <circle cx="184" cy="114" r="5" fill="#00e5ff" filter="url(#glow)"/>
+            <circle cx="181" cy="111" r="2" fill="rgba(255,255,255,0.7)"/>
+
+            <!-- Antenna -->
+            <line x1="160" y1="36" x2="160" y2="52" stroke="#333330" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="160" cy="32" r="7" fill="#2a2a28"/>
+            <circle cx="160" cy="32" r="4" fill="#00e5ff" filter="url(#glow)" opacity="0.8"/>
+
+            <!-- Side details -->
+            <rect x="94" y="102" width="10" height="24" rx="5" fill="#1a1a18"/>
+            <rect x="96" y="108" width="6" height="6" rx="2" fill="#333330"/>
+            <rect x="216" y="102" width="10" height="24" rx="5" fill="#1a1a18"/>
+            <rect x="218" y="108" width="6" height="6" rx="2" fill="#333330"/>
+          </g>
+
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section id="about" style="padding-top:5rem;padding-bottom:5rem;max-width:1280px;margin:0 auto;padding-left:5%;padding-right:5%;">
+  <p class="section-label">About</p>
+  <h2 class="section-title">Crafting digital<br>experiences with purpose</h2>
+  <p style="max-width:600px;color:var(--fg2);line-height:1.8;font-size:1rem;">
+    I'm a passionate developer and designer who believes every failure is a lesson in disguise. My work lives at the intersection of clean code and thoughtful design — building interfaces that feel intuitive and alive.
+  </p>
+</section>
+
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<section id="skills" style="padding-top:5rem;padding-bottom:5rem;max-width:1280px;margin:0 auto;padding-left:5%;padding-right:5%;">
+  <p class="section-label">Skills</p>
+  <h2 class="section-title">What I bring<br>to the table</h2>
+  <div class="skills-grid" id="skillsGrid">
+    <!-- filled by JS -->
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROJECTS -->
+<section id="projects" style="padding-top:5rem;padding-bottom:5rem;max-width:1280px;margin:0 auto;padding-left:5%;padding-right:5%;">
+  <p class="section-label">Projects</p>
+  <h2 class="section-title">Selected works</h2>
+  <div class="projects-grid">
+    <div class="project-card">
+      <span class="project-tag">Web App</span>
+      <p class="project-title">AI Dashboard</p>
+      <p class="project-desc">A real-time analytics platform powered by machine learning for business intelligence.</p>
+    </div>
+    <div class="project-card">
+      <span class="project-tag">Mobile</span>
+      <p class="project-title">Mindful Journal</p>
+      <p class="project-desc">A minimal journaling app focused on daily reflection and mental clarity.</p>
+    </div>
+    <div class="project-card">
+      <span class="project-tag">Design System</span>
+      <p class="project-title">Forma UI</p>
+      <p class="project-desc">A comprehensive component library built for scalable product teams.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements" style="padding-top:5rem;padding-bottom:5rem;max-width:1280px;margin:0 auto;padding-left:5%;padding-right:5%;">
+  <p class="section-label">Achievements</p>
+  <h2 class="section-title">Milestones along<br>the journey</h2>
+  <div style="display:flex;flex-direction:column;gap:1.25rem;max-width:640px;">
+    <div style="display:flex;gap:1.5rem;align-items:flex-start;padding:1.5rem;background:var(--bg2);border-radius:16px;border:1px solid color-mix(in srgb,var(--fg) 8%,transparent);transition:background var(--transition)">
+      <span style="font-size:1.5rem">🏆</span>
+      <div><p style="font-weight:500;color:var(--fg)">Best Developer Award 8888</p><p style="font-size:0.85rem;color:var(--fg2);margin-top:0.25rem">Recognized for outstanding contribution to open source tooling.</p></div>
+    </div>
+    <div style="display:flex;gap:1.5rem;align-items:flex-start;padding:1.5rem;background:var(--bg2);border-radius:16px;border:1px solid color-mix(in srgb,var(--fg) 8%,transparent);transition:background var(--transition)">
+      <span style="font-size:1.5rem">🎓</span>
+      <div><p style="font-weight:500;color:var(--fg)">Graduated with Distinction</p><p style="font-size:0.85rem;color:var(--fg2);margin-top:0.25rem">Computer Science, top 5% of class.</p></div>
+    </div>
+    <div style="display:flex;gap:1.5rem;align-items:flex-start;padding:1.5rem;background:var(--bg2);border-radius:16px;border:1px solid color-mix(in srgb,var(--fg) 8%,transparent);transition:background var(--transition)">
+      <span style="font-size:1.5rem">🚀</span>
+      <div><p style="font-weight:500;color:var(--fg)">Hackathon Winner — 3× Consecutive</p><p style="font-size:0.85rem;color:var(--fg2);margin-top:0.25rem">First place in regional coding competitions three years running.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact" style="padding-top:5rem;padding-bottom:5rem;max-width:1280px;margin:0 auto;padding-left:5%;padding-right:5%;">
+  <p class="section-label">Contact</p>
+  <h2 class="section-title">Let's build something<br>remarkable</h2>
+  <p style="color:var(--fg2);margin-bottom:2rem;max-width:480px;line-height:1.7;">Whether you have a project in mind or just want to connect — my inbox is always open.</p>
+  <a href="mailto:reza@example.com" class="btn btn-primary" style="display:inline-block">Say Hello →</a>
+</section>
+
+<footer>
+  <span>© 2026 Reza Dimas Putra</span>
+  <span>Made with care &amp; curiosity</span>
+</footer>
+
+<script>
+// ─── THEME TOGGLE ───────────────────────────────────────────────────────────
+const html = document.documentElement;
+const themeBtn = document.getElementById('themeToggle');
+let isDark = false;
+
+themeBtn.addEventListener('click', () => {
+  isDark = !isDark;
+  html.setAttribute('data-theme', isDark ? 'dark' : 'light');
+  themeBtn.textContent = isDark ? '☀️' : '🌙';
+});
+
+// ─── ROBOT HEAD CURSOR TRACKING ─────────────────────────────────────────────
+const headGroup = document.getElementById('robot-head-group');
+const robotSvg  = document.getElementById('robotSvg');
+
+// Head pivot in SVG coords
+const PIVOT_X = 160, PIVOT_Y = 108;
+const MAX_ROTATION = 18; // degrees max tilt
+const MAX_TRANSLATE = 8; // px max shift
+
+document.addEventListener('mousemove', e => {
+  const rect = robotSvg.getBoundingClientRect();
+  // Center of the robot SVG on screen
+  const svgCx = rect.left + rect.width  * (PIVOT_X / 320);
+  const svgCy = rect.top  + rect.height * (PIVOT_Y / 480);
+
+  // Vector from pivot to cursor
+  const dx = e.clientX - svgCx;
+  const dy = e.clientY - svgCy;
+
+  // Normalise to [-1, 1] within ~400px radius
+  const dist  = Math.hypot(dx, dy);
+  const norm  = Math.min(dist / 400, 1);
+  const nx    = (dx / (dist || 1)) * norm;
+  const ny    = (dy / (dist || 1)) * norm;
+
+  const rotZ  = nx * MAX_ROTATION * 0.5;      // gentle z-rotate
+  const tx    = nx * MAX_TRANSLATE;
+  const ty    = ny * MAX_TRANSLATE * 0.5;
+
+  headGroup.style.transform =
+    `translate(${tx}px, ${ty}px) rotate(${rotZ}deg)`;
+});
+
+// Reset on mouse leave
+document.addEventListener('mouseleave', () => {
+  headGroup.style.transform = 'translate(0,0) rotate(0deg)';
+});
+
+// ─── SKILLS DATA ─────────────────────────────────────────────────────────────
+const skills = [
+  { icon: '⚡', name: 'JavaScript', level: 92 },
+  { icon: '⚛️', name: 'React', level: 88 },
+  { icon: '🎨', name: 'UI Design', level: 82 },
+  { icon: '🐍', name: 'Python', level: 78 },
+  { icon: '🗄️', name: 'Node.js', level: 80 },
+  { icon: '☁️', name: 'Cloud / AWS', level: 70 },
+];
+
+const grid = document.getElementById('skillsGrid');
+skills.forEach(s => {
+  const card = document.createElement('div');
+  card.className = 'skill-card';
+  card.innerHTML = `
+    <div class="skill-icon">${s.icon}</div>
+    <div class="skill-name">${s.name}</div>
+    <div class="skill-level"><div class="skill-bar" style="width:0" data-w="${s.level}%"></div></div>`;
+  grid.appendChild(card);
+});
+
+// Animate skill bars on scroll
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (en.isIntersecting) {
+      en.target.querySelectorAll('.skill-bar').forEach(bar => {
+        bar.style.width = bar.dataset.w;
+      });
+    }
+  });
+}, { threshold: 0.3 });
+observer.observe(grid);
+
+// ─── NAV ACTIVE LINK ─────────────────────────────────────────────────────────
+const sections = document.querySelectorAll('[id]');
+const navLinks  = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(sec => {
+    if (window.scrollY >= sec.offsetTop - 100) current = sec.id;
+  });
+  navLinks.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+}, { passive: true });
+</script>
+</body>
+</html>
